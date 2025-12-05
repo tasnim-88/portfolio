@@ -8,7 +8,7 @@ import Brightness7Icon from '@mui/icons-material/Brightness7';
 
 export default function Navbar({ isDark, setIsDark }) {
     const [isOpen, setIsOpen] = useState(false);
-    const navItems = ["Services", "About", "Skills", "Projects", "Testimonials", "Contact"];
+    const navItems = ["Services", "About", "Skills", "Projects", "Contact"];
 
     return (
         <>

@@ -1,20 +1,10 @@
 // src/components/Services.jsx
 import { motion } from "framer-motion";
-import {
-    Code2,
-    FileText,
-    Smartphone,
-    Mail,
-    Palette,
-    Globe,
-} from "lucide-react";
+import { Code2, Globe, Palette } from "lucide-react";
 
 export default function Services() {
     const services = [
         { icon: Code2, title: "Web Development", desc: "React, Next.js, Vite, Tailwind" },
-        // { icon: FileText, title: "Technical Writing", desc: "Clear docs & developer guides" },
-        // { icon: Smartphone, title: "Mobile Development", desc: "React Native & Flutter apps" },
-        // { icon: Mail, title: "Email Development", desc: "Responsive HTML emails" },
         { icon: Globe, title: "Web Design", desc: "Beautiful, user-centered designs" },
         { icon: Palette, title: "Graphic Design", desc: "Logos, branding, UI kits" },
     ];
@@ -33,29 +23,27 @@ export default function Services() {
                             initial={{ opacity: 0, y: 60 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-100px" }}
-                            transition={{ duration: 0.6, delay: i * 0.1 }}
-
-                            className="card relative bg-white dark:bg-gray-800 p-10 rounded-3xl text-center overflow-hidden cursor-pointer"
-
-                            // SUPER FAST & SNAPPY HOVER
-                            whileHover={{
-                                y: -16,
-                                transition: { duration: 0.25, ease: "easeOut" }
-                            }}
+                            whileHover={{ y: -16 }}
                             whileTap={{ scale: 0.98 }}
+
+                            // ONLY ONE transition object — correct way!
+                            transition={{
+                                y: { duration: 0.6, delay: i * 0.1, ease: "easeOut" },
+                                default: { duration: 0.25 }
+                            }}
+
+                            className="group relative bg-white dark:bg-gray-800 p-10 rounded-3xl text-center overflow-hidden cursor-pointer shadow-xl hover:shadow-2xl"
                         >
-                            {/* Background glow on hover */}
+                            {/* Glow background */}
                             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-                            {/* Icon with instant bounce */}
+                            {/* Icon */}
                             <motion.div
-                                whileHover={{ scale: 1.2, rotate: 5 }}
-                                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                                whileHover={{ scale: 1.2, rotate: 8 }}
+                                transition={{ type: "spring", stiffness: 400, damping: 12 }}
+                                className="mb-6"
                             >
-                                <service.icon
-                                    className="w-20 h-20 mx-auto mb-6 text-primary"
-                                    strokeWidth={1.8}
-                                />
+                                <service.icon className="w-20 h-20 mx-auto text-primary" strokeWidth={1.8} />
                             </motion.div>
 
                             <h3 className="text-2xl font-bold mb-4 text-gray-800 dark:text-white">

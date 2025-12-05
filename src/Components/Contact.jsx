@@ -1,51 +1,97 @@
 // src/components/Contact.jsx
 import { useState } from "react";
 import { motion } from "framer-motion";
-import SendIcon from '@mui/icons-material/Send';
+import { Mail, Send, CheckCircle } from "lucide-react";
+import { FaGithub } from "react-icons/fa6";
+import { FaLinkedin } from "react-icons/fa";
 
 export default function Contact() {
-    const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
-    const [status, setStatus] = useState("");
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+    });
+    const [status, setStatus] = useState(""); // "", "success"
 
     const handleSubmit = (e) => {
         e.preventDefault();
         setStatus("success");
-        setTimeout(() => setStatus(""), 5000);
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setTimeout(() => {
+            setStatus("");
+            setFormData({ name: "", email: "", subject: "", message: "" });
+        }, 4000);
     };
 
+    const contacts = [
+        { icon: Mail, text: "mahmudtasnim7@gmail.com", href: "mahmudtasnim7@gmail.com" },
+        { icon: FaGithub, text: "tasnim-88", href: "https://github.com/tasnim-88" },
+        { icon: FaLinkedin, text: "linkedin.com/in/mahmud", href: "https://www.linkedin.com/in/mahmudtasnim/" },
+    ];
+
     return (
-        <section id="contact" className="py-20 px-6">
+        <section id="contact" className="py-32 px-6 bg-gray-50 dark:bg-gray-900/30">
             <div className="container mx-auto max-w-7xl">
-                <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 fade-up">Let's Connect</h2>
-                <div className="grid lg:grid-cols-2 gap-16">
-                    <div className="fade-up">
-                        <p className="text-lg text-gray-600 dark:text-gray-400 mb-10">
-                            I'm currently open for new opportunities. Whether you have a project or just want to say hi, feel free to reach out!
+                <motion.h2
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="text-4xl md:text-6xl font-bold text-center mb-20 text-gray-800 dark:text-white"
+                >
+                    Let's Connect
+                </motion.h2>
+
+                <div className="grid lg:grid-cols-2 gap-16 items-start">
+                    {/* Left: Contact Info */}
+                    <motion.div
+                        initial={{ opacity: 0, x: -60 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8 }}
+                    >
+                        <p className="text-lg text-gray-600 dark:text-gray-400 mb-12 leading-relaxed">
+                            I'm currently open for new opportunities. Whether you have a project in mind or just want to say hi, feel free to reach out!
                         </p>
-                        <div className="space-y-6">
-                            {[
-                                { icon: "email", text: "steven@example.com", href: "mailto:steven@example.com" },
-                                { icon: "phone", text: "+1 (234) 567-890", href: "tel:+1234567890" },
-                                { icon: "link", text: "linkedin.com/in/steven", href: "https://linkedin.com/in/steven" },
-                            ].map((item) => (
-                                <a key={item.icon} href={item.href} className="flex items-center gap-5 text-gray-700 dark:text-gray-300 hover:text-primary transition">
-                                    <span className="material-icons text-primary text-3xl">{item.icon}</span>
-                                    <span className="text-lg">{item.text}</span>
-                                </a>
+
+                        <div className="space-y-8">
+                            {contacts.map((item, i) => (
+                                <motion.a
+                                    key={i}
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center gap-6 group"
+                                    whileHover={{ x: 10 }}
+                                    transition={{ type: "spring", stiffness: 400 }}
+                                >
+                                    <div className="p-4 bg-primary/10 rounded-2xl group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                        <item.icon className="w-7 h-7 text-primary group-hover:text-white" />
+                                    </div>
+                                    <span className="text-lg font-medium text-gray-700 dark:text-gray-300 group-hover:text-primary transition">
+                                        {item.text}
+                                    </span>
+                                </motion.a>
                             ))}
                         </div>
-                    </div>
+                    </motion.div>
 
-                    <form onSubmit={handleSubmit} className="space-y-6 fade-up">
-                        <div className="grid sm:grid-cols-2 gap-6">
+                    {/* Right: Form */}
+                    <motion.form
+                        initial={{ opacity: 0, x: 60 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8 }}
+                        onSubmit={handleSubmit}
+                        className="space-y-7"
+                    >
+                        <div className="grid sm:grid-cols-2 gap-7">
                             <input
                                 type="text"
                                 placeholder="Your Name"
                                 required
                                 value={formData.name}
                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                className="px-6 py-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:border-primary outline-none transition"
+                                className="px-7 py-5 rounded-2xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:border-primary focus:ring-4 focus:ring-primary/20 outline-none transition-all"
                             />
                             <input
                                 type="email"
@@ -53,43 +99,50 @@ export default function Contact() {
                                 required
                                 value={formData.email}
                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                className="px-6 py-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:border-primary outline-none transition"
+                                className="px-7 py-5 rounded-2xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:border-primary focus:ring-4 focus:ring-primary/20 outline-none transition-all"
                             />
                         </div>
+
                         <input
                             type="text"
                             placeholder="Subject"
                             required
                             value={formData.subject}
                             onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                            className="w-full px-6 py-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:border-primary outline-none transition"
+                            className="w-full px-7 py-5 rounded-2xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:border-primary focus:ring-4 focus:ring-primary/20 outline-none transition-all"
                         />
+
                         <textarea
                             placeholder="Your Message"
-                            rows="6"
+                            rows={7}
                             required
                             value={formData.message}
                             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                            className="w-full px-6 py-4 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:border-primary outline-none resize-none transition"
-                        ></textarea>
+                            className="w-full px-7 py-5 rounded-2xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:border-primary focus:ring-4 focus:ring-primary/20 outline-none resize-none transition-all"
+                        />
+
                         <motion.button
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             type="submit"
-                            className="bg-primary text-gray-900 font-bold px-10 py-4 rounded-xl flex items-center gap-3 shadow-xl hover:shadow-2xl transition"
+                            className="w-full bg-primary text-gray-900 font-bold py-5 rounded-2xl flex items-center justify-center gap-3 shadow-2xl hover:shadow-primary/40 transition-all duration-300"
                         >
-                            Send Message <SendIcon />
+                            <Send className="w-6 h-6" />
+                            Send Message
                         </motion.button>
+
+                        {/* Success Message */}
                         {status === "success" && (
-                            <motion.p
-                                initial={{ opacity: 0, y: 10 }}
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="text-green-600 font-medium text-lg"
+                                className="flex items-center gap-3 text-green-600 bg-green-50 dark:bg-green-900/30 px-6 py-4 rounded-2xl border border-green-200 dark:border-green-800"
                             >
-                                Thank you! Your message has been sent.
-                            </motion.p>
+                                <CheckCircle className="w-6 h-6" />
+                                <span className="font-semibold">Thank you! I'll get back to you soon</span>
+                            </motion.div>
                         )}
-                    </form>
+                    </motion.form>
                 </div>
             </div>
         </section>
